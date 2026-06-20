@@ -39,7 +39,7 @@ def colorize_text(text, typed, pos, max_w):
     col = 0
     for i, ch in enumerate(text):
         if i < pos and i < len(typed):
-            s = f'{GREEN}{typed[i]}{RESET}' if typed[i] == ch else f'{RED}{typed[i]}{RESET}'
+            s = f'{GREEN}{ch}{RESET}' if typed[i] == ch else f'{RED}{ch}{RESET}'
         elif i == pos:
             s = f'{YELLOW}{UNDERLINE}{ch}{RESET}'
         else:
@@ -156,6 +156,7 @@ def play(text):
     correct = 0
     incorrect = 0
     start = None
+    last_time = 0.0
 
     draw(text, typed, pos, start, correct, incorrect)
 
@@ -186,6 +187,12 @@ def play(text):
                 continue
             if not ch.isprintable():
                 continue
+
+            now = time.time()
+            if now - last_time < 0.05:
+                last_time = now
+                continue
+            last_time = now
 
             if start is None:
                 start = time.time()
